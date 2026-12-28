@@ -17,4 +17,4 @@ function renderReports() {
       <div class="stat">Payments Made<strong>${money(sum(paid))}</strong></div>
     </div>`;
 }
-renderReports();
+document.querySelectorAll('nav button').forEach(b=,()===='reports')renderReports()}));
