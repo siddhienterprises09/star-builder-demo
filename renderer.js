@@ -41,6 +41,7 @@ const fields = {
   sites: ['name', 'location', 'client'],
   workers: ['name', 'type', 'payType', 'rate'],
   contracts: ['site', 'contractor', 'work', 'unit', 'quantity', 'rate'],
+  dailyCosts: ['site','date','work','unit','quantity','billingRate','labourCost','materialCost','otherCost','notes'],
   expenses: ['site', 'date', 'description', 'amount', 'mode'],
   payments: ['site', 'date', 'person', 'purpose', 'amount', 'mode', 'direction']
 };
@@ -113,6 +114,7 @@ function refreshSiteOptions() {
 }
 
 function render() {
+  if ($('dailyCostSummary')) renderDailyCosting();
   updateExtraDashboard();
   refreshSiteOptions();
 
@@ -206,6 +208,16 @@ addForm('contractForm', 'contracts', x => ({
     : Number(x.quantity || 0) * Number(x.rate || 0)
 }));
 
+
+addForm('dailyCostForm', 'dailyCosts', x => ({
+  ...x,
+  quantity: Number(x.quantity || 0),
+  billingRate: Number(x.billingRate || 0),
+  labourCost: Number(x.labourCost || 0),
+  materialCost: Number(x.materialCost || 0),
+  otherCost: Number(x.otherCost || 0)
+}));
+
 addForm('expenseForm', 'expenses', x => ({ ...x, amount: Number(x.amount) }));
 addForm('paymentForm', 'payments', x => ({ ...x, amount: Number(x.amount) }));
 
@@ -230,10 +242,11 @@ $('restore').onclick = () => {
     reader.onload = () => {
       try {
         const data = JSON.parse(reader.result);
-        if (!data || !Object.keys(fields).every(k => Array.isArray(data[k]))) throw Error();
+        if (!data || !['sites','workers','contracts','expenses','payments'].every(k => Array.isArray(data[k])) || (data.dailyCosts !== undefined && !Array.isArray(data.dailyCosts))) throw Error();
 
         if (confirm('Restore will replace current demo records. Continue?')) {
           db = data;
+if (!Array.isArray(db.dailyCosts)) db.dailyCosts = [];
           save();
           alert('Data restored successfully.');
         }
@@ -247,6 +260,38 @@ $('restore').onclick = () => {
 
   file.click();
 };
+
+
+function renderDailyCosting() {
+  const records = db.dailyCosts || [];
+  const revenue = x => x.quantity * x.billingRate;
+  const cost = x => x.labourCost + x.materialCost + x.otherCost;
+  const totalRevenue = records.reduce((a,x) => a + revenue(x), 0);
+  const totalCost = records.reduce((a,x) => a + cost(x), 0);
+  const profit = totalRevenue - totalCost;
+
+  $('dailyCostSummary').innerHTML =
+    '<div class="stats">' +
+    '<div class="stat">Earned Value<strong>' + money(totalRevenue) + '</strong></div>' +
+    '<div class="stat">Daily Costs<strong>' + money(totalCost) + '</strong></div>' +
+    '<div class="stat">Profit / Loss<strong>' + money(profit) + '</strong></div>' +
+    '</div>';
+
+  $('dailyCostList').innerHTML = records.length
+    ? records.slice().reverse().map(x => {
+        const r = revenue(x), c = cost(x), p = r-c;
+        return '<div class="entry"><b>' + esc(x.site) + '</b> · ' +
+          esc(x.date) + ' · ' + esc(x.work) + '<br>' +
+          esc(x.quantity) + ' ' + esc(x.unit) +
+          ' × ' + money(x.billingRate) +
+          '<br>Earned: ' + money(r) +
+          ' · Cost: ' + money(c) +
+          ' · Profit/Loss: <b>' + money(p) + '</b>' +
+          (x.notes ? '<br>' + esc(x.notes) : '') +
+          '</div>';
+      }).join('')
+    : '<p>No daily costing entries yet.</p>';
+}
 
 function renderReports() { const sum = a => a.reduce((n,x) => n + Number(x.amount || x.total || 0), 0); const received = db.payments.filter(x => String(x.direction || '').toLowerCase() === 'received'); const paid = db.payments.filter(x => String(x.direction || '').toLowerCase() === 'paid'); $('reportContent').innerHTML = '<div class="stats"><div class="stat">Contract Value<strong>'+money(sum(db.contracts))+'</strong></div><div class="stat">Total Expenses<strong>'+money(sum(db.expenses))+'</strong></div><div class="stat">Payments Received<strong>'+money(sum(received))+'</strong></div><div class="stat">Payments Made<strong>'+money(sum(paid))+'</strong></div></div>';}
 init();

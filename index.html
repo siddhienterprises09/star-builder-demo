@@ -18,6 +18,7 @@
 <button data-tab="workers">Workers</button>
 <button data-tab="contracts">Contracts</button>
 <button data-tab="expenses">Expenses</button>
+<button data-tab="dailyCosting">Daily Costing</button>
 <button data-tab="payments">Payments</button><button data-tab="reports">Reports</button>
 <button data-tab="feedback">Feedback</button>
 </nav>
@@ -62,6 +63,31 @@
 </form>
 <div id="contractList"></div>
 </section>
+<section id="dailyCosting" class="tab">
+<h2>Daily Site Costing & Production</h2>
+<form id="dailyCostForm">
+<select name="site" class="siteOptions" required></select>
+<input name="date" type="date" required>
+<select name="work">
+<option>Shuttering</option><option>Chinnai</option>
+<option>Plaster</option><option>Door Fitting</option>
+<option>Window Fitting</option><option>Other</option>
+</select>
+<select name="unit">
+<option>Square Feet</option><option>Square Metre</option>
+<option>Set</option><option>Unit</option>
+</select>
+<input name="quantity" type="number" min="0.01" step="0.01" placeholder="Today's completed quantity" required>
+<input name="billingRate" type="number" min="0" step="0.01" placeholder="Contract billing rate per unit" required>
+<input name="labourCost" type="number" min="0" step="0.01" placeholder="Today's labour cost" required>
+<input name="materialCost" type="number" min="0" step="0.01" placeholder="Today's material cost" required>
+<input name="otherCost" type="number" min="0" step="0.01" placeholder="Other daily cost" value="0">
+<input name="notes" placeholder="Work notes / delay reason">
+<button>Save Daily Costing</button>
+</form>
+<div id="dailyCostSummary"></div>
+<div id="dailyCostList"></div>
+</section>
 <section id="expenses" class="tab">
 <h2>Site Expenses</h2>
 <form id="expenseForm">
@@ -105,6 +131,6 @@
 <button id="restore">Restore Data</button>
 <span>STAR BUILDER • Free Demo Version</span>
 </footer>
-<script src="renderer.js?v=2"></script>
+<script src="renderer.js?v=3"></script>
 <script src="reports.js?v=2"></script></body>
 </html>
