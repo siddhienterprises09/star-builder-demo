@@ -161,7 +161,7 @@ document.addEventListener('click', e => {
 document.querySelectorAll('nav button').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    $(b.dataset.tab).classList.add('active');
+    $(b.dataset.tab).classList.add('active');\n    if (b.dataset.tab === 'reports') renderReports();
   };
 });
 
