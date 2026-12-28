@@ -6,7 +6,7 @@ function updateExtraDashboard() {
   if (p) {
     p.innerHTML = db.sites.length
       ? db.sites.map(x => '<div><strong>' + esc(x.name) +
-        '</strong><div>Progress not entered</div></div>').join('')
+        '</strong><div class="progress-track"><div class="progress-fill" style="width:' + Math.max(0, Math.min(100, Number(x.progress || 0))) + '%"></div></div><small>' + Math.max(0, Math.min(100, Number(x.progress || 0))) + '% completed</small></div>').join('')
       : 'No sites added yet.';
   }
 
@@ -194,7 +194,7 @@ document.querySelectorAll('nav button').forEach(b => {
   };
 });
 
-addForm('siteForm', 'sites', x => x);
+addForm('siteForm', 'sites', x => ({ ...x, progress: Math.max(0, Math.min(100, Number(x.progress || 0))) }));
 addForm('workerForm', 'workers', x => ({ ...x, rate: Number(x.rate || 0) }));
 
 addForm('contractForm', 'contracts', x => ({
