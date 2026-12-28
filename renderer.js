@@ -161,7 +161,8 @@ document.addEventListener('click', e => {
 document.querySelectorAll('nav button').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    $(b.dataset.tab).classList.add('active');\n    if (b.dataset.tab === 'reports') renderReports();\n    if (b.dataset.tab === 'reports') renderReports();
+    $(b.dataset.tab).classList.add('active');
+    if (b.dataset.tab === 'reports') renderReports();
   };
 });
 
@@ -219,4 +220,5 @@ $('restore').onclick = () => {
   file.click();
 };
 
-function renderReports() { const sum = a => a.reduce((n,x) => n + Number(x.amount || x.total || 0), 0); const received = db.payments.filter(x => String(x.direction || '').toLowerCase() === 'received'); const paid = db.payments.filter(x => String(x.direction || '').toLowerCase() === 'paid'); $('reportContent').innerHTML = '<div class="stats"><div class="stat">Contract Value<strong>'+money(sum(db.contracts))+'</strong></div><div class="stat">Total Expenses<strong>'+money(sum(db.expenses))+'</strong></div><div class="stat">Payments Received<strong>'+money(sum(received))+'</strong></div><div class="stat">Payments Made<strong>'+money(sum(paid))+'</strong></div></div>';}\ninit();
+function renderReports() { const sum = a => a.reduce((n,x) => n + Number(x.amount || x.total || 0), 0); const received = db.payments.filter(x => String(x.direction || '').toLowerCase() === 'received'); const paid = db.payments.filter(x => String(x.direction || '').toLowerCase() === 'paid'); $('reportContent').innerHTML = '<div class="stats"><div class="stat">Contract Value<strong>'+money(sum(db.contracts))+'</strong></div><div class="stat">Total Expenses<strong>'+money(sum(db.expenses))+'</strong></div><div class="stat">Payments Received<strong>'+money(sum(received))+'</strong></div><div class="stat">Payments Made<strong>'+money(sum(paid))+'</strong></div></div>';}
+init();
