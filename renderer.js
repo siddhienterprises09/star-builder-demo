@@ -1,13 +1,9 @@
+
 let db;
 
 const $ = id => document.getElementById(id);
-
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;'
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
 
 const money = n => '\u20B9' + Number(n || 0).toLocaleString('en-IN', {
@@ -39,9 +35,7 @@ function init() {
     db = null;
   }
 
-  if (!db) db = {
-    sites: [], workers: [], contracts: [], expenses: [], payments: []
-  };
+  if (!db) db = { sites: [], workers: [], contracts: [], expenses: [], payments: [] };
 
   Object.keys(fields).forEach(k => {
     if (!Array.isArray(db[k])) db[k] = [];
@@ -77,7 +71,7 @@ function list(id, key, fn) {
 
   $(id).innerHTML = items.length
     ? items.map((x, i) =>
-        `<div class="entry">${fn(x)} ${actions(key, i)}</div>`
+        `<div class="entry">${fn(x)}${actions(key, i)}</div>`
       ).join('')
     : '<p>No records added yet.</p>';
 }
@@ -86,10 +80,7 @@ function refreshSiteOptions() {
   document.querySelectorAll('.siteOptions').forEach(s => {
     const old = s.value;
     s.innerHTML = '<option value="">Select site</option>' +
-      db.sites.map(x =>
-        `<option value="${esc(x.name)}">${esc(x.name)}</option>`
-      ).join('');
-
+      db.sites.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');
     if (db.sites.some(x => x.name === old)) s.value = old;
   });
 }
@@ -102,9 +93,7 @@ function render() {
     ['Workers', db.workers.length],
     ['Contract value', money(db.contracts.reduce((a, x) => a + Number(x.total || 0), 0))],
     ['Site expenses', money(db.expenses.reduce((a, x) => a + Number(x.amount || 0), 0))]
-  ].map(x =>
-    `<div class="stat">${x[0]}<strong>${x[1]}</strong></div>`
-  ).join('');
+  ].map(x => `<div class="stat">${x[0]}<strong>${x[1]}</strong></div>`).join('');
 
   list('siteList', 'sites', x =>
     `<b>${esc(x.name)}</b> — ${esc(x.location)} · Client: ${esc(x.client)}`
@@ -134,7 +123,7 @@ function editRecord(key, index) {
   const updated = { ...item };
 
   for (const field of fields[key]) {
-    const value = prompt('Edit ' + (labels[field] || field), item[field] ?? '');
+    const value = prompt('Edit ' + labels[field], item[field] ?? '');
     if (value === null) return;
     updated[field] = value;
   }
@@ -156,7 +145,6 @@ function editRecord(key, index) {
 
 function deleteRecord(key, index) {
   if (!confirm('Are you sure you want to delete this record?')) return;
-
   db[key].splice(index, 1);
   save();
   alert('Record deleted.');
@@ -174,7 +162,6 @@ document.querySelectorAll('nav button').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     $(b.dataset.tab).classList.add('active');
-if (b.dataset.tab === 'reports') renderReports();
   };
 });
 
@@ -194,10 +181,7 @@ addForm('expenseForm', 'expenses', x => ({ ...x, amount: Number(x.amount) }));
 addForm('paymentForm', 'payments', x => ({ ...x, amount: Number(x.amount) }));
 
 $('backup').onclick = () => {
-  const blob = new Blob([JSON.stringify(db, null, 2)], {
-    type: 'application/json'
-  });
-
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'STAR-BUILDER-Backup.json';
@@ -214,14 +198,10 @@ $('restore').onclick = () => {
     if (!file.files[0]) return;
 
     const reader = new FileReader();
-
     reader.onload = () => {
       try {
         const data = JSON.parse(reader.result);
-
-        if (!data || !Object.keys(fields).every(k => Array.isArray(data[k]))) {
-          throw Error();
-        }
+        if (!data || !Object.keys(fields).every(k => Array.isArray(data[k]))) throw Error();
 
         if (confirm('Restore will replace current demo records. Continue?')) {
           db = data;

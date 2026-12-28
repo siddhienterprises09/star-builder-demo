@@ -1,0 +1,22 @@
+.record-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.record-actions button[data-edit] {
+  background: #1565c0;
+  color: white;
+}
+
+.record-actions button[data-delete] {
+  background: #c62828;
+  color: white;
+}
+
+.entry {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
