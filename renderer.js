@@ -1,4 +1,31 @@
 
+function updateExtraDashboard() {
+  const p = document.getElementById('progressOverview');
+  const q = document.getElementById('paymentStatusOverview');
+
+  if (p) {
+    p.innerHTML = db.sites.length
+      ? db.sites.map(x => '<div><strong>' + esc(x.name) +
+        '</strong><div>Progress not entered</div></div>').join('')
+      : 'No sites added yet.';
+  }
+
+  if (q) {
+    const received = db.payments
+      .filter(x => String(x.direction).toLowerCase().includes('receiv'))
+      .reduce((a, x) => a + Number(x.amount || 0), 0);
+
+    const paid = db.payments
+      .filter(x => String(x.direction).toLowerCase().includes('paid'))
+      .reduce((a, x) => a + Number(x.amount || 0), 0);
+
+    q.innerHTML = 'Payments: ' + db.payments.length +
+      '<div>Received: ' + money(received) + '</div>' +
+      '<div>Paid: ' + money(paid) + '</div>';
+  }
+}
+
+
 let db;
 
 const $ = id => document.getElementById(id);
@@ -86,6 +113,7 @@ function refreshSiteOptions() {
 }
 
 function render() {
+  updateExtraDashboard();
   refreshSiteOptions();
 
   $('stats').innerHTML = [
