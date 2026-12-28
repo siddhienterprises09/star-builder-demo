@@ -17,3 +17,4 @@ function renderReports() {
       <div class="stat">Payments Made<strong>${money(sum(paid))}</strong></div>
     </div>`;
 }
+renderReports();
