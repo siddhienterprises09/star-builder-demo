@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STAR BUILDER - Construction Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<h1>STAR BUILDER</h1>
+<p>Construction Site & Labour Management</p>
+<p><strong>FREE ONLINE DEMO</strong> — Try it and share your feedback.</p>
+</header>
+<nav>
+<button data-tab="dashboard">Dashboard</button>
+<button data-tab="sites">Sites</button>
+<button data-tab="workers">Workers</button>
+<button data-tab="contracts">Contracts</button>
+<button data-tab="expenses">Expenses</button>
+<button data-tab="payments">Payments</button>
+<button data-tab="feedback">Feedback</button>
+</nav>
+<main>
+<section id="dashboard" class="tab active">
+<h2>Dashboard</h2>
+<div id="stats" class="stats"></div>
+<p class="note">Demo data is saved only in this browser on this device. It is separate from the Desktop App.</p>
+</section>
+<section id="sites" class="tab">
+<h2>Construction Sites</h2>
+<form id="siteForm">
+<input name="name" placeholder="Site name" required>
+<input name="location" placeholder="Location">
+<input name="client" placeholder="Client name">
+<button>Add Site</button>
+</form>
+<div id="siteList"></div>
+</section>
+<section id="workers" class="tab">
+<h2>Workers</h2>
+<form id="workerForm">
+<input name="name" placeholder="Worker name" required>
+<select name="type"><option>Rajmistry</option><option>Carpenter</option><option>Helper</option><option>Jal Binder</option></select>
+<select name="payType"><option>Daily Wage</option><option>Contract</option></select>
+<input name="rate" type="number" min="0" step="0.01" placeholder="Rate">
+<button>Add Worker</button>
+</form>
+<div id="workerList"></div>
+</section>
+<section id="contracts" class="tab">
+<h2>Contracts</h2>
+<form id="contractForm">
+<select name="site" class="siteOptions"></select>
+<input name="contractor" placeholder="Contractor name">
+<select name="work"><option>Shuttering</option><option>Chinnai</option><option>Plaster</option><option>Other</option></select>
+<select name="unit"><option>Square Feet</option><option>Square Metre</option><option>Lump Sum</option></select>
+<input name="quantity" type="number" min="0" step="0.01" placeholder="Quantity">
+<input name="rate" type="number" min="0" step="0.01" placeholder="Rate / Amount">
+<button>Add Contract</button>
+</form>
+<div id="contractList"></div>
+</section>
+<section id="expenses" class="tab">
+<h2>Site Expenses</h2>
+<form id="expenseForm">
+<select name="site" class="siteOptions"></select>
+<input name="date" type="date" required>
+<input name="description" placeholder="Expense details" required>
+<input name="amount" type="number" min="0" step="0.01" placeholder="Amount" required>
+<select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select>
+<button>Add Expense</button>
+</form>
+<div id="expenseList"></div>
+</section>
+<section id="payments" class="tab">
+<h2>Payments Received / Made</h2>
+<form id="paymentForm">
+<select name="site" class="siteOptions"></select>
+<input name="date" type="date" required>
+<input name="person" placeholder="Person / Party">
+<input name="purpose" placeholder="Purpose">
+<input name="amount" type="number" min="0" step="0.01" placeholder="Amount" required>
+<select name="mode"><option>Cash</option><option>Bank</option><option>UPI</option></select>
+<select name="direction"><option>Received</option><option>Paid</option></select>
+<button>Add Payment</button>
+</form>
+<div id="paymentList"></div>
+</section>
+<section id="feedback" class="tab">
+<h2>Share Your Feedback</h2>
+<p>Tell us which features you need in STAR BUILDER.</p>
+<form action="mailto:kamal19742002@gmail.com" method="post" enctype="text/plain">
+<input name="name" placeholder="Your name">
+<input name="email" type="email" placeholder="Your email">
+<textarea name="feedback" placeholder="What features or improvements do you need?" required></textarea>
+<button type="submit">Send Feedback by Email</button>
+</form>
+<p class="note">Your email application will open to send your feedback. Feedback is not submitted automatically.</p>
+</section>
+</main>
+<footer>
+<button id="backup">Backup Data</button>
+<button id="restore">Restore Data</button>
+<span>STAR BUILDER • Free Demo Version</span>
+</footer>
+<script src="renderer.js"></script>
+</body>
+</html>
